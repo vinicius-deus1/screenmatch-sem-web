@@ -1,8 +1,6 @@
 package br.com.lincedev.screenmatch;
 
-import br.com.lincedev.screenmatch.model.DadosSerie;
-import br.com.lincedev.screenmatch.service.ConsumoApi;
-import br.com.lincedev.screenmatch.service.ConverteDados;
+import br.com.lincedev.screenmatch.principal.Principal;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -16,14 +14,19 @@ public class ScreenmatchApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        var consumoApi = new ConsumoApi();
-        var json = consumoApi.obterDados("https://www.omdbapi.com/?t=game+of+thrones&apikey=c5894234");
-        //System.out.println(json);
-      //json = consumoApi.obterDados("https://coffee.alexflipnote.dev/random.json");
-        System.out.println(json);
-        ConverteDados conversor = new ConverteDados();
-        DadosSerie dados = conversor.obterDados(json,DadosSerie.class);
-        System.out.println(dados);
+        Principal principal = new Principal();
+        principal.exibeMenu();
+
+//       List<DadosTemporada> temporadas = new ArrayList<>();
+//
+//        for (int i = 1; i <=dados.totalTemporadas();i++) {
+//            json = consumoApi.obterDados("https://www.omdbapi.com/?t=game+of+thrones&season="+ i +"&apikey=c5894234");
+//            DadosTemporada dadosTemporada = conversor.obterDados(json, DadosTemporada.class);
+//            temporadas.add(dadosTemporada);
+//        }
+//
+//        temporadas.forEach(System.out::println);
+
 
     }
 }
